@@ -1,0 +1,683 @@
+<!doctype html><html lang=zh-cn class=lang-zh-cn><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=keywords content="Hugo,Hugo Theme,Luna,"><meta name=description content="在资源管理器里对任意文件夹右击 → Claude AI → 自动打开 Windows Terminal（Git Bash），进入该目录、自动通过工作区信任检查、启动 Claude Code；退出"><meta itemprop=description content="在资源管理器里对任意文件夹右击 → Claude AI → 自动打开 Windows Terminal（Git Bash），进入该目录、自动通过工作区信任检查、启动 Claude Code；退出"><meta http-equiv=x-ua-compatible content="ie=edge"><meta itemprop=name content="右键「Claude AI」：在任意文件夹里一键启动 Claude Code - 小天的代码块"><link href=/index.xml title="右键「Claude AI」：在任意文件夹里一键启动 Claude Code - 小天的代码块" type=application/rss+xml rel=alternate><title>右键「Claude AI」：在任意文件夹里一键启动 Claude Code - 小天的代码块</title><link rel=stylesheet href="/main.fe792ce2bcea59223cca6466c6f5b764ba787ed05f08cbced538419ede2b1e49.css" integrity="sha256-/nks4rzqWSI8ymRmxvW3ZLp4ftBfCMvO1ThBnt4rHkk="><meta property="og:site_name" content="右键「Claude AI」：在任意文件夹里一键启动 Claude Code - 小天的代码块"><meta property="og:type" content="article"><meta property="og:title" content="右键「Claude AI」：在任意文件夹里一键启动 Claude Code"><meta property="og:description" content="在资源管理器里对任意文件夹右击 → Claude AI → 自动打开 Windows Terminal（Git Bash），进入该目录、自动通过工作区信任检查、启动 Claude Code；退出"><meta property="og:url" content="https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/"><meta property="og:image" content="https://note.sky-city.me/featured.png"><meta property="og:image:width" content="1366"><meta property="og:image:height" content="768"><meta property="article:publisher" content="https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/"><meta property="article:published_time" content="2026-12-01T14:17:39+08:00"><meta property="article:modified_time" content="2026-12-28T15:02:50+08:00"><meta name=theme-color content="#dd6065"><meta name=mobile-web-app-capable content="yes"><meta name=apple-mobile-web-app-title content="右键「Claude AI」：在任意文件夹里一键启动 Claude Code - 小天的代码块"><meta name=apple-mobile-web-app-status-bar-style content="white"><meta name=twitter:card content="summary_large_image"><meta name=twitter:site content="@小天的代码块"><meta name=twitter:creator content="@小天的代码块"><meta name=twitter:title content="右键「Claude AI」：在任意文件夹里一键启动 Claude Code - 小天的代码块"><meta name=twitter:description content="在资源管理器里对任意文件夹右击 → Claude AI → 自动打开 Windows Terminal（Git Bash），进入该目录、自动通过工作区信任检查、启动 Claude Code；退出"><meta name=twitter:url content="https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/"><meta name=twitter:image content="https://note.sky-city.me/featured.png"><link rel="shortcut icon" href=/favicon.ico type=image/x-icon><link rel=manifest href=/manifest.json><link href=/icon.png rel="shortcut icon"><link href=/icon.png rel=bookmark><link rel=apple-touch-icon href=/icon.png><script type=application/ld+json>{"@context":"http://schema.org","@type":"BlogPosting","headline":"右键「Claude AI」：在任意文件夹里一键启动 Claude Code","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/note.sky-city.me\/2026\/12\/01\/explorer-right-click-claude-code.html\/"},"genre":"posts","wordcount":5036,"url":"https:\/\/note.sky-city.me\/2026\/12\/01\/explorer-right-click-claude-code.html\/","datePublished":"2026-12-01T14:17:39\u002b08:00","dateModified":"2026-12-28T15:02:50\u002b08:00","author":{"@type":"Person","name":"Tianbao"},"description":""}</script><script async src=https://cdn.splitbee.io/sb.js></script>
+<link rel=alternate hreflang=zh-cn href=https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/><link rel=alternate hreflang=en href=https://note.sky-city.me/en/2026/12/01/explorer-right-click-claude-code.html/><link rel=alternate hreflang=x-default href=https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/><link rel=canonical href=https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/><meta property="og:locale" content="zh_CN"><style>html:not(.dark) .typo code{background-color:#eef1f4;color:#1f2937}html:not(.dark) .typo pre code,html:not(.dark) .typo .highlight code{background-color:transparent;color:#f8f8f2}@media(min-width:601px){.typo table{white-space:normal}.typo table th,.typo table td{white-space:normal;overflow-wrap:anywhere;word-break:break-word;overflow:visible;text-overflow:clip}}</style></head><body class="dark:bg-darkBg dark:text-darkText"><div class="relative mx-auto shadow-lg md:max-w-4xl xl:max-w-4xl 2xl:max-w-4xl"><div class="main flex flex-col justify-between bg-white dark:bg-darkFg"><header class=relative><nav id=nav class="navbar top-0 z-10 flex items-center border-b px-5 py-6 dark:border-darkBorder md:px-10"><div class="route-items flex w-full items-center justify-around"><a title=首页 data-active-link=/ href=/ class="relative flex cursor-pointer flex-col items-center text-gray-700 transition duration-150 ease-[ease]"><i class="eva eva-home flex h-8 w-8 items-center justify-center text-3xl leading-none text-gray-500 transition duration-150 ease-[ease] dark:text-darkTextPlaceholder"></i>
+<span class="mt-1 block text-xs text-gray-400 dark:text-darkText sm:text-sm md:hidden">首页</span>
+</a><a title=关于我 data-active-link=/about/ href=/about/ class="relative flex cursor-pointer flex-col items-center text-gray-700 transition duration-150 ease-[ease]"><i class="eva eva-heart flex h-8 w-8 items-center justify-center text-3xl leading-none text-gray-500 transition duration-150 ease-[ease] dark:text-darkTextPlaceholder"></i>
+<span class="mt-1 block text-xs text-gray-400 dark:text-darkText sm:text-sm md:hidden">关于我</span>
+</a><a title=朋友们 data-active-link=/links/ href=/links/ class="relative flex cursor-pointer flex-col items-center text-gray-700 transition duration-150 ease-[ease]"><i class="eva eva-people flex h-8 w-8 items-center justify-center text-3xl leading-none text-gray-500 transition duration-150 ease-[ease] dark:text-darkTextPlaceholder"></i>
+<span class="mt-1 block text-xs text-gray-400 dark:text-darkText sm:text-sm md:hidden">朋友们</span>
+</a><a title=归档 data-active-link=/archives/ href=/archives/ class="relative flex cursor-pointer flex-col items-center text-gray-700 transition duration-150 ease-[ease]"><i class="eva eva-bar-chart flex h-8 w-8 items-center justify-center text-3xl leading-none text-gray-500 transition duration-150 ease-[ease] dark:text-darkTextPlaceholder"></i>
+<span class="mt-1 block text-xs text-gray-400 dark:text-darkText sm:text-sm md:hidden">归档</span>
+</a><a title=推特 data-active-link=/twitter/ href=/twitter/ class="relative flex cursor-pointer flex-col items-center text-gray-700 transition duration-150 ease-[ease]"><i class="eva eva-twitter flex h-8 w-8 items-center justify-center text-3xl leading-none text-gray-500 transition duration-150 ease-[ease] dark:text-darkTextPlaceholder"></i>
+<span class="mt-1 block text-xs text-gray-400 dark:text-darkText sm:text-sm md:hidden">推特</span>
+</a><a title=GitHub data-active-link=/github/ href=/github/ class="relative flex cursor-pointer flex-col items-center text-gray-700 transition duration-150 ease-[ease]"><i class="eva eva-github flex h-8 w-8 items-center justify-center text-3xl leading-none text-gray-500 transition duration-150 ease-[ease] dark:text-darkTextPlaceholder"></i>
+<span class="mt-1 block text-xs text-gray-400 dark:text-darkText sm:text-sm md:hidden">GitHub</span>
+</a><a title=搜索 data-active-link=/search/ href=/search/ class="relative flex cursor-pointer flex-col items-center text-gray-700 transition duration-150 ease-[ease]"><i class="eva eva-search flex h-8 w-8 items-center justify-center text-3xl leading-none text-gray-500 transition duration-150 ease-[ease] dark:text-darkTextPlaceholder"></i>
+<span class="mt-1 block text-xs text-gray-400 dark:text-darkText sm:text-sm md:hidden">搜索</span></a></div></nav><div class="dark-mode-switch absolute right-0 top-0 z-10 cursor-pointer pr-2 pt-2 text-xl leading-none"><i class="eva eva-moon opacity-20 dark:opacity-70"></i></div></header><main class="relative flex flex-grow" id=swup><style>:root{--font:Times New Roman,Times,Heti Song,serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol}</style><div class="type-posts layout- w-full"><div class="relative h-full"><div class="relative h-full"><div class="page-view-article flex h-full flex-col bg-white dark:bg-darkFg"><div class=relative><div><div class="-mb-2 w-full p-6 pb-0 text-3xl md:px-10">右键「Claude AI」：在任意文件夹里一键启动 Claude Code</div></div></div><div class="article-info border-b p-6 pb-3 text-sm dark:border-darkBorder md:px-10"><div><div class="mb-3 mr-4 inline-flex items-center sm:rounded-full"><i class="eva eva-clock-outline mr-1"></i>
+<span><time title="发布于 2026年12月1日 14:17:39" datetime=2026-12-01T14:17:39+08:00>2026年12月1日</time></span></div><span class="mb-3 mr-4 inline-flex items-center sm:rounded-full"><i class="eva eva-edit-2-outline mr-1"></i>
+<span><time title="最后修改于：2026年12月28日 15:02:50" datetime=2026-12-28T15:02:50+08:00>2026年12月28日</time></span></span><div class="mb-3 mr-4 inline-flex items-center sm:rounded-full"><i class="eva eva-flag-outline mr-1"></i>
+<span>11 分钟</span></div><div class="mb-3 mr-4 inline-flex items-center sm:rounded-full"><i class="eva eva-bar-chart-outline mr-1"></i>
+<span>5036 字</span></div></div></div><aside class="toc border-b border-gray-300 px-5 py-5 dark:border-darkBorder md:px-10 2xl:fixed 2xl:top-10 2xl:m-0 2xl:-ml-72 2xl:w-72 2xl:border-none 2xl:p-0 2xl:py-4 2xl:pr-4"><header><h1 class="mb-3 text-2xl font-bold 2xl:mb-4">文章目录</h1></header><nav id=TableOfContents><ul><li><a href=#1-效果与原理>1. 效果与原理</a></li><li><a href=#2-文件>2. 文件</a></li><li><a href=#3-安装>3. 安装</a><ul><li><a href=#参数>参数</a></li><li><a href=#关闭自动信任>关闭自动信任</a></li><li><a href=#权限模式auto--bypass>权限模式（auto / bypass）</a></li></ul></li><li><a href=#4-为什么需要预写信任记录>4. 为什么需要预写信任记录</a></li><li><a href=#5-踩过的坑值得借鉴>5. 踩过的坑（值得借鉴）</a></li><li><a href=#6-验证方法>6. 验证方法</a></li><li><a href=#7-手动注册表内容不使用脚本时参考>7. 手动注册表内容（不使用脚本时参考）</a></li><li><a href=#8-windows-11-注意>8. Windows 11 注意</a></li><li><a href=#附录完整脚本>附录：完整脚本</a><ul><li><a href=#scriptsinstall-claude-menups1>scripts/install-claude-menu.ps1</a></li><li><a href=#scriptsclaude-heresh>scripts/claude-here.sh</a></li><li><a href=#scriptstrust-workspacecjs>scripts/trust-workspace.cjs</a></li></ul></li><li><a href=#9-参考>9. 参考</a></li></ul></nav></aside><section class="article-content typo relative flex-grow px-6 py-5 md:px-10"><i title=更快的阅读 id=bionicReading class="absolute right-0 top-0 cursor-pointer p-3"><svg class="w-4 h-4 fill-current text-gray-400" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" p-id="10811"><path d="M480 192c-19.2.0-32-12.8-32-32V32c0-19.2 12.8-32 32-32s32 12.8 32 32v128c0 19.2-12.8 32-32 32zM160 1024c-6.4.0-19.2.0-25.6-6.4l-128-128c0-6.4-6.4-19.2-6.4-25.6s6.4-19.2 6.4-25.6l512-512c12.8-6.4 38.4-6.4 51.2.0l128 128c0 6.4 6.4 19.2 6.4 25.6s-6.4 19.2-6.4 25.6l-512 512c-6.4 6.4-19.2 6.4-25.6 6.4zM76.8 864l83.2 83.2L627.2 480 544 396.8 76.8 864zM992 576H864c-19.2.0-32-12.8-32-32s12.8-32 32-32h128c19.2.0 32 12.8 32 32s-12.8 32-32 32zM768 288c-6.4.0-19.2.0-25.6-6.4-12.8-12.8-12.8-32 0-44.8l96-96c12.8-12.8 32-12.8 44.8.0s12.8 32 0 44.8l-96 96c0 6.4-12.8 6.4-19.2 6.4zm-512 0c-6.4.0-19.2.0-25.6-6.4l-96-96c-6.4-12.8-6.4-38.4.0-51.2s32-12.8 44.8.0l96 96c12.8 12.8 12.8 32 0 44.8.0 12.8-12.8 12.8-19.2 12.8zM864 896c-6.4.0-19.2.0-25.6-6.4l-96-96c-12.8-12.8-12.8-32 0-44.8s32-12.8 44.8.0l96 96c12.8 12.8 12.8 32 0 44.8.0 6.4-12.8 6.4-19.2 6.4z" p-id="10812"/><path d="M544 640c-6.4.0-19.2.0-25.6-6.4l-128-128c-6.4-12.8-6.4-38.4.0-51.2s32-12.8 44.8.0l128 128c12.8 12.8 12.8 38.4 6.4 51.2-6.4 6.4-19.2 6.4-25.6 6.4z" p-id="10813"/></svg></i><p>在资源管理器里对任意文件夹右击 → <strong>Claude AI</strong> → 自动打开 Windows Terminal（Git Bash），进入该目录、自动通过工作区信任检查、启动 Claude Code；退出 Claude 后窗口保留为 Git Bash。</p><p>实测环境（2026-11）：</p><table><thead><tr><th>组件</th><th>版本</th></tr></thead><tbody><tr><td>Windows</td><td>10 Pro 19045（Windows 11 也可用，见文末）</td></tr><tr><td>Windows Terminal</td><td>1.26.2734.0 便携版（Store 版同样适用）</td></tr><tr><td>Git for Windows</td><td>bash 5.3.15（UCRT64 运行时）</td></tr><tr><td>Claude Code</td><td>2.1.332（npm 安装）</td></tr></tbody></table><h2 class=group id=1-效果与原理>1. 效果与原理<a href=#1-%e6%95%88%e6%9e%9c%e4%b8%8e%e5%8e%9f%e7%90%86><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">10
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-text data-lang=text><span style=display:flex><span>Explorer 右键
+</span></span><span style=display:flex><span>   │  注册表动词 HKCU\Software\Classes\Directory\shell\ClaudeAI
+</span></span><span style=display:flex><span>   ▼
+</span></span><span style=display:flex><span>wt.exe -p &#34;Git Bash&#34; -d &#34;&lt;右击的目录&gt;&#34; &#34;bash.exe&#34; -l &#34;&lt;launcher&gt;&#34;
+</span></span><span style=display:flex><span>   │
+</span></span><span style=display:flex><span>   ▼
+</span></span><span style=display:flex><span>Git Bash（claude-here.sh）
+</span></span><span style=display:flex><span>   ├─ ① 把 projects[&lt;目录&gt;].hasTrustDialogAccepted 写入 ~/.claude.json（跳过信任弹窗）
+</span></span><span style=display:flex><span>   ├─ ② 运行 claude
+</span></span><span style=display:flex><span>   └─ ③ claude 退出后 exec bash --login -i（窗口不关）
+</span></span></code></pre></td></tr></table></div></div><p>关键点：</p><ul><li>只写 <strong>HKCU</strong>（当前用户），不需要管理员权限，随时可删。</li><li>两个键分别覆盖「右键文件夹图标」和「右键文件夹空白处」。</li><li><code>%V</code> 会被资源管理器替换成目标目录，两处都有效（Windows 10 实测）。</li><li>逻辑（多个步骤）放在启动脚本里，注册表命令保持简单，避开 Windows Terminal 的 <code>;</code> 命令分隔符问题。</li></ul><h2 class=group id=2-文件>2. 文件<a href=#2-%e6%96%87%e4%bb%b6><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">2
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">3
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">4
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">5
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">6
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-text data-lang=text><span style=display:flex><span>&lt;本目录&gt;\
+</span></span><span style=display:flex><span>├─ README.md
+</span></span><span style=display:flex><span>└─ scripts\
+</span></span><span style=display:flex><span>   ├─ install-claude-menu.ps1   安装/卸载右键菜单（自动探测 wt.exe / bash.exe）
+</span></span><span style=display:flex><span>   ├─ claude-here.sh            启动脚本：预信任目录 → claude → 保留 Git Bash
+</span></span><span style=display:flex><span>   └─ trust-workspace.cjs       预写工作区信任记录（等效于点 &#34;Yes, I trust this folder&#34;）
+</span></span></code></pre></td></tr></table></div></div><p>（<code>&lt;本目录></code> 指本文件所在目录，例如 <code>C:\Users\A\claude-portable\ai-start-right-click</code>。）</p><p>安装后 <code>claude-here.sh</code> 与 <code>trust-workspace.cjs</code> 应放在同一目录（默认 <code>%USERPROFILE%\.claude\bin\</code>），启动脚本会按自身位置查找 <code>trust-workspace.cjs</code>。三个脚本的完整内容见文末附录。</p><h2 class=group id=3-安装>3. 安装<a href=#3-%e5%ae%89%e8%a3%85><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><p>前置条件：</p><ol><li>已安装 <strong>Windows Terminal</strong>（Store 版或便携版都行；便携版 <code>wt.exe</code> 不在 PATH 也没关系，安装脚本会去 <code>C:\terminal-*</code> 里找）</li><li>已安装 <strong>Git for Windows</strong>（<code>C:\Program Files\Git\bin\bash.exe</code>）</li><li><code>claude</code> 在 PATH 中可用（Git Bash 里能直接运行 <code>claude</code>）</li></ol><p>步骤：</p><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">2
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">3
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">4
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">5
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">6
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">7
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">8
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-powershell data-lang=powershell><span style=display:flex><span><span style=color:#6272a4># 1) 先干跑，确认探测到的路径和最终命令无误（不写注册表）</span>
+</span></span><span style=display:flex><span>powershell -NoProfile -ExecutionPolicy Bypass <span style=color:#ff79c6>-File</span> &lt;本目录&gt;\scripts\<span style=color:#8be9fd;font-style:italic>install-claude</span>-menu.ps1 -Print
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 2) 正式安装（会把 claude-here.sh / trust-workspace.cjs 复制到 %USERPROFILE%\.claude\bin\）</span>
+</span></span><span style=display:flex><span>powershell -NoProfile -ExecutionPolicy Bypass <span style=color:#ff79c6>-File</span> &lt;本目录&gt;\scripts\<span style=color:#8be9fd;font-style:italic>install-claude</span>-menu.ps1
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 3) 卸载</span>
+</span></span><span style=display:flex><span>powershell -NoProfile -ExecutionPolicy Bypass <span style=color:#ff79c6>-File</span> &lt;本目录&gt;\scripts\<span style=color:#8be9fd;font-style:italic>install-claude</span>-menu.ps1 -Remove
+</span></span></code></pre></td></tr></table></div></div><h3 class=group id=参数>参数<a href=#%e5%8f%82%e6%95%b0><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h3><table><thead><tr><th>参数</th><th>说明</th></tr></thead><tbody><tr><td><code>-WtPath &lt;path></code></td><td>指定 <code>wt.exe</code>。不指定时依次尝试 PATH、<code>%LOCALAPPDATA%\Microsoft\WindowsApps</code>、<code>%ProgramFiles%\WindowsTerminal</code>、<code>C:\terminal-*\wt.exe</code></td></tr><tr><td><code>-BashPath &lt;path></code></td><td>指定 Git for Windows 的 <code>bash.exe</code></td></tr><tr><td><code>-LauncherPath &lt;path></code></td><td>启动脚本位置，默认 <code>%USERPROFILE%\.claude\bin\claude-here.sh</code></td></tr><tr><td><code>-ProfileName "Git Bash"</code></td><td>用哪个 Windows Terminal profile 的外观（图标/配色）。不存在时自动退回默认外观并警告</td></tr><tr><td><code>-NoProfile</code></td><td>完全不传 <code>-p</code>（标签页用默认 profile 的外观）</td></tr><tr><td><code>-Print</code></td><td>只打印探测结果和命令，不写注册表</td></tr><tr><td><code>-Remove</code></td><td>删除两个菜单键</td></tr></tbody></table><h3 class=group id=关闭自动信任>关闭自动信任<a href=#%e5%85%b3%e9%97%ad%e8%87%aa%e5%8a%a8%e4%bf%a1%e4%bb%bb><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h3><p>编辑 <code>claude-here.sh</code>，把顶部 <code>TRUST_ON_OPEN=1</code> 改成 <code>0</code>。</p><p>之后每次打开新目录仍会弹出一次信任确认（这是 Claude Code 的默认设计）。</p><p>想给某个目录手动加信任：</p><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-powershell data-lang=powershell><span style=display:flex><span>node <span style=color:#f1fa8c>&#34;%USERPROFILE%\.claude\bin\trust-workspace.cjs&#34;</span> <span style=color:#f1fa8c>&#34;D:\some\project&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><h3 class=group id=权限模式auto--bypass>权限模式（auto / bypass）<a href=#%e6%9d%83%e9%99%90%e6%a8%a1%e5%bc%8fauto--bypass><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h3><p>新版 Claude Code（如 2.1.332）的默认权限模式可能是 <strong>auto</strong>（由分类器自动批准/拦截），会话界面会显示 &ldquo;auto mode on&rdquo;。启动脚本里如果是裸的 <code>claude</code>，会话就沿用这个默认。</p><p>想只让<strong>右键打开的会话</strong>绕过全部权限确认：</p><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">2
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#6272a4># claude-here.sh 顶部</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>CLAUDE_ARGS</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;--dangerously-skip-permissions&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><p>（共享版脚本里 <code>CLAUDE_ARGS</code> 默认为空，即沿用全局默认；按需打开。）</p><p>想<strong>全局</strong> bypass，请改 <code>~/.claude/settings.json</code>：</p><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-json data-lang=json><span style=display:flex><span><span style=color:#f1fa8c>&#34;permissions&#34;</span>: { <span style=color:#ff79c6>&#34;defaultMode&#34;</span>: <span style=color:#f1fa8c>&#34;bypassPermissions&#34;</span> }
+</span></span></code></pre></td></tr></table></div></div><p>注意：</p><ul><li>必须放在 <code>permissions</code> 下面；合法值为 <code>acceptEdits</code> / <code>auto</code> / <code>bypassPermissions</code> / <code>manual</code>（或别名 <code>default</code>）/ <code>dontAsk</code> / <code>plan</code>。</li><li>顶层写 <code>"defaultMode": "bypass"</code> 是无效的（层级不对、值也不对），会被静默忽略，于是落到默认的 auto 模式——这是最常见的“为什么不是 bypass”的原因。</li><li><code>--dangerously-skip-permissions</code> 通常需要一次免责确认；设置 <code>"skipDangerousModePermissionPrompt": true</code> 可跳过该确认。</li></ul><h2 class=group id=4-为什么需要预写信任记录>4. 为什么需要预写信任记录<a href=#4-%e4%b8%ba%e4%bb%80%e4%b9%88%e9%9c%80%e8%a6%81%e9%a2%84%e5%86%99%e4%bf%a1%e4%bb%bb%e8%ae%b0%e5%bd%95><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><p>Claude Code 每次在<strong>未信任的目录</strong>里启动，都会询问：「Is this a project you created or one you trust?」（默认选项是 <code>No, exit</code>）。</p><ul><li>信任状态按<strong>规范化路径</strong>记录在 <code>~/.claude.json</code> 的 <code>projects[&lt;path>].hasTrustDialogAccepted</code>（正斜杠、不带尾斜杠、真实大小写）；</li><li><strong>主目录的信任通过界面点 &ldquo;Yes&rdquo; 不会被保存</strong>，所以从主目录启动会每次都问；但预写这条记录仍然有效（本方案已验证）；</li><li>Claude Code 2.1.332 <strong>没有</strong>官方的「全局默认信任」开关：<code>--dangerously-skip-permissions</code>、<code>bypassPermissions</code> 权限模式都不会跳过这个对话框；<code>CLAUDE_CODE_SANDBOXED</code> 虽然会导致自动信任，但它是内部变量，会改变大量其他行为，不建议使用；</li><li>因此本方案选择在启动前写入与「点 Yes」完全相同的记录。这是 Claude Code 自己的报错信息里给出的做法（&ldquo;set projects[<path>].hasTrustDialogAccepted: true in <config>"）。</li></ul><p>写入细节：读 → 改 → 写临时文件 → 校验 <code>~/.claude.json</code> 的 mtime 未变 → 原子重命名；mtime 变了就重试，最多 5 次，避免和正在运行的 Claude 会话互相覆盖。</p><blockquote><p>用户须知：自动信任意味着该目录里的 <code>.claude</code> 设置、hooks、MCP server 会在启动时被加载。只对你自己的/可信的目录使用；随时可用 <code>TRUST_ON_OPEN=0</code> 关闭。</p></blockquote><h2 class=group id=5-踩过的坑值得借鉴>5. 踩过的坑（值得借鉴）<a href=#5-%e8%b8%a9%e8%bf%87%e7%9a%84%e5%9d%91%e5%80%bc%e5%be%97%e5%80%9f%e9%89%b4><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><ol><li><strong>不要用 <code>cmd.exe</code> 中转</strong>。在 Git Bash 里 <code>cmd //c "..."</code> 会把引号加反斜杠，参数被破坏。直接调用 <code>wt.exe</code> / <code>bash.exe</code>，避免多层引号。</li><li><strong>Git Bash 里 <code>reg add</code> 的 <code>/d</code>、<code>/ve</code> 会被 MSYS 路径转换改写</strong>（<code>/d</code> → <code>D:\</code>），报"无效语法&rdquo;。写注册表请用 PowerShell（<code>New-ItemProperty</code>），或给 reg 参数加 <code>MSYS_NO_PATHCONV=1</code>。</li><li><strong>PowerShell 5.1 会把无 BOM 的 UTF-8 中文注释读成乱码</strong>，可能直接解析失败。<code>.ps1</code> 里保持纯 ASCII（或用 UTF-8 BOM）。</li><li><strong>Windows Terminal 把命令行里的 <code>;</code> 当作标签页/分屏分隔符</strong>，所以 <code>claude; exec bash</code> 这种写法必须放进脚本文件，不能写在 <code>wt</code> 的参数里。</li><li><strong>不传 <code>-p &lt;profile></code> 时，WT 用 <code>defaultProfile</code>（常见是 Windows PowerShell）的外观运行你的命令</strong>，图标/配色看起来像 cmd，容易误判；传 <code>-p "Git Bash"</code> 才对得上 profile 的图标。注意这只是外观——进程本身一直是 Git Bash。</li><li><strong>便携版 Windows Terminal 的 <code>wt.exe</code> 不在 PATH</strong>（Store 版有 <code>WindowsApps</code> 别名），必须用绝对路径；安装脚本会自动探测 <code>C:\terminal-*\wt.exe</code>。</li><li><strong>主目录信任不持久</strong>（见第 4 节）；<code>C:\Users\&lt;you></code> 通过 UI 点 Yes 只对当次会话有效。</li><li><strong>并发写 <code>~/.claude.json</code></strong>：Claude 会话也会写这个文件，直接覆盖可能丢配置；用 mtime 校验 + 原子替换。</li><li><strong><code>-p</code> 指定的 profile 不存在时</strong>，WT 会报错/回退，菜单可能打不开终端。安装脚本会读取 <code>%LOCALAPPDATA%\Microsoft\Windows Terminal\settings.json</code> 检查 profile 是否存在，不存在就自动省略 <code>-p</code>。</li><li>极端情况：<strong>目录路径内含 <code>;</code></strong> 时 <code>-d</code> 参数可能被 WT 拆分（罕见，遇到可改用脚本内 <code>cd</code>）。</li></ol><h2 class=group id=6-验证方法>6. 验证方法<a href=#6-%e9%aa%8c%e8%af%81%e6%96%b9%e6%b3%95><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><p><strong>A. 确认真的在用 Git Bash（而不是 cmd）</strong></p><p>看标签页提示符或 <code>$BASH_VERSION</code>；本方案实测的进程链：</p><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-text data-lang=text><span style=display:flex><span>explorer.exe → WindowsTerminal.exe → bash.exe (C:\Program Files\Git\bin\bash.exe -l ...)
+</span></span></code></pre></td></tr></table></div></div><p><strong>B. 确认信任弹窗被跳过</strong></p><p>Claude Code 支持 <code>--debug-file</code>：</p><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-powershell data-lang=powershell><span style=display:flex><span>claude --debug<span style=color:#ff79c6>-file</span> C:\temp\dbg.log
+</span></span></code></pre></td></tr></table></div></div><ul><li>未信任时，日志里会出现：<code>hooks modules not loaded until workspace trust is accepted</code></li><li>预写信任记录后，该行消失，日志明显变长（MCP、记忆、文件监视正常初始化）</li></ul><p><strong>C. 确认权限模式</strong></p><p>看会话界面是否显示 &ldquo;auto mode on&rdquo;；或检查 claude 进程命令行里有没有 <code>--dangerously-skip-permissions</code>。</p><h2 class=group id=7-手动注册表内容不使用脚本时参考>7. 手动注册表内容（不使用脚本时参考）<a href=#7-%e6%89%8b%e5%8a%a8%e6%b3%a8%e5%86%8c%e8%a1%a8%e5%86%85%e5%ae%b9%e4%b8%8d%e4%bd%bf%e7%94%a8%e8%84%9a%e6%9c%ac%e6%97%b6%e5%8f%82%e8%80%83><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">2
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">3
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">4
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">5
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-text data-lang=text><span style=display:flex><span>HKCU\Software\Classes\Directory\shell\ClaudeAI
+</span></span><span style=display:flex><span>    (默认) = Claude AI
+</span></span><span style=display:flex><span>    Icon   = C:\Program Files\Git\ucrt64\share\git\git-for-windows.ico
+</span></span><span style=display:flex><span>HKCU\Software\Classes\Directory\shell\ClaudeAI\command
+</span></span><span style=display:flex><span>    (默认) = &#34;&lt;wt.exe 完整路径&gt;&#34; -p &#34;Git Bash&#34; -d &#34;%V&#34; &#34;C:\Program Files\Git\bin\bash.exe&#34; -l &#34;/c/Users/&lt;you&gt;/.claude/bin/claude-here.sh&#34;
+</span></span></code></pre></td></tr></table></div></div><p><code>Directory\Background\shell\ClaudeAI</code> 内容完全相同（覆盖「空白处右键」）。</p><p>注意：注册表命令里的启动脚本路径必须是 <strong>MSYS 风格</strong>（<code>/c/Users/...</code>），而 <code>wt.exe</code>、<code>bash.exe</code> 用 Windows 风格路径。</p><h2 class=group id=8-windows-11-注意>8. Windows 11 注意<a href=#8-windows-11-%e6%b3%a8%e6%84%8f><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><ul><li>Windows 11 的新式右键菜单默认只显示精简项：按 <code>Shift+F10</code> 或点「显示更多选项」即可看到本菜单。</li><li>想把条目放进 Win11 新菜单，需要实现 <code>IExplorerCommand</code> COM 扩展，超出本文范围。</li></ul><h2 class=group id=附录完整脚本>附录：完整脚本<a href=#%e9%99%84%e5%bd%95%e5%ae%8c%e6%95%b4%e8%84%9a%e6%9c%ac><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><p>以下为 <code>scripts/</code> 下三个脚本的完整内容，可直接保存后使用。</p><h3 class=group id=scriptsinstall-claude-menups1>scripts/install-claude-menu.ps1<a href=#scriptsinstall-claude-menups1><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h3><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  1
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  2
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  3
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  4
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  5
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  6
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  7
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  8
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  9
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 10
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 11
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 12
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 13
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 14
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 15
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 16
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 17
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 18
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 19
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 20
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 21
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 22
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 23
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 24
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 25
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 26
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 27
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 28
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 29
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 30
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 31
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 32
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 33
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 34
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 35
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 36
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 37
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 38
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 39
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 40
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 41
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 42
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 43
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 44
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 45
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 46
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 47
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 48
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 49
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 50
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 51
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 52
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 53
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 54
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 55
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 56
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 57
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 58
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 59
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 60
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 61
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 62
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 63
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 64
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 65
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 66
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 67
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 68
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 69
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 70
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 71
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 72
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 73
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 74
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 75
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 76
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 77
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 78
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 79
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 80
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 81
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 82
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 83
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 84
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 85
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 86
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 87
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 88
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 89
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 90
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 91
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 92
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 93
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 94
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 95
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 96
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 97
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 98
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 99
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">100
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">101
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">102
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">103
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">104
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">105
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">106
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">107
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">108
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">109
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">110
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">111
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">112
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">113
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">114
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">115
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">116
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">117
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">118
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">119
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">120
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">121
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">122
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">123
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">124
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">125
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">126
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">127
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">128
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">129
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">130
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">131
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">132
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">133
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">134
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">135
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">136
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">137
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">138
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">139
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">140
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">141
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">142
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">143
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">144
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">145
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">146
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">147
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">148
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">149
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">150
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">151
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">152
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">153
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">154
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">155
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">156
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">157
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">158
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">159
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">160
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">161
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">162
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">163
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">164
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">165
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">166
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">167
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">168
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">169
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">170
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">171
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">172
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">173
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">174
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">175
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">176
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">177
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">178
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">179
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">180
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">181
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">182
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">183
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">184
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">185
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">186
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">187
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">188
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">189
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">190
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">191
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">192
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">193
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-powershell data-lang=powershell><span style=display:flex><span><span style=color:#6272a4>&lt;#
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.SYNOPSIS</span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Adds an Explorer context-menu entry &#34;Claude AI&#34; that opens Claude Code in
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Windows Terminal, using Git Bash, for the folder you right-clicked.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.DESCRIPTION</span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Registers two per-user keys (no admin rights needed):
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>    HKCU\Software\Classes\Directory\shell\ClaudeAI            (right-click a folder)
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>    HKCU\Software\Classes\Directory\Background\shell\ClaudeAI  (right-click empty space)
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  The menu runs:
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>    wt.exe [-p &lt;profile&gt;] -d &#34;%V&#34; &#34;bash.exe&#34; -l &#34;&lt;launcher&gt;&#34;
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  claude-here.sh pre-trusts the folder, starts claude, and drops to an
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  interactive Git Bash when claude exits.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.PARAMETER</span><span style=color:#6272a4> WtPath
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Full path to wt.exe. Auto-detected when omitted.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.PARAMETER</span><span style=color:#6272a4> BashPath
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Full path to bash.exe (Git for Windows). Default: %ProgramFiles%\Git\bin\bash.exe
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.PARAMETER</span><span style=color:#6272a4> LauncherPath
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Full path to claude-here.sh.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Default: %USERPROFILE%\.claude\bin\claude-here.sh
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  If it does not exist and claude-here.sh sits next to this script, the
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  launcher and trust-workspace.cjs are copied there automatically.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.PARAMETER</span><span style=color:#6272a4> ProfileName
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Windows Terminal profile used for the tab&#39;s icon and appearance.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Default: &#34;Git Bash&#34;. Falls back to no -p if that profile is not found.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.PARAMETER</span><span style=color:#6272a4> NoProfile
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Do not pass -p to wt.exe at all.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.PARAMETER</span><span style=color:#6272a4> Print
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Show the detected paths and the final command without touching the registry.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.PARAMETER</span><span style=color:#6272a4> Remove
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  Remove the menu entries.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.EXAMPLE</span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  powershell -NoProfile -ExecutionPolicy Bypass -File install-claude-menu.ps1 -Print
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.EXAMPLE</span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  powershell -NoProfile -ExecutionPolicy Bypass -File install-claude-menu.ps1
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>.EXAMPLE</span><span style=color:#6272a4>
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>  powershell -NoProfile -ExecutionPolicy Bypass -File install-claude-menu.ps1 -Remove
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>#&gt;</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>param</span>(
+</span></span><span style=display:flex><span>    [string]<span style=color:#8be9fd;font-style:italic>$WtPath</span>,
+</span></span><span style=display:flex><span>    [string]<span style=color:#8be9fd;font-style:italic>$BashPath</span>,
+</span></span><span style=display:flex><span>    [string]<span style=color:#8be9fd;font-style:italic>$LauncherPath</span>,
+</span></span><span style=display:flex><span>    [string]<span style=color:#8be9fd;font-style:italic>$ProfileName</span> = <span style=color:#f1fa8c>&#39;Git Bash&#39;</span>,
+</span></span><span style=display:flex><span>    [switch]<span style=color:#8be9fd;font-style:italic>$NoProfile</span>,
+</span></span><span style=display:flex><span>    [switch]<span style=color:#8be9fd;font-style:italic>$Print</span>,
+</span></span><span style=display:flex><span>    [switch]<span style=color:#8be9fd;font-style:italic>$Remove</span>
+</span></span><span style=display:flex><span>)
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$ErrorActionPreference</span> = <span style=color:#f1fa8c>&#39;Stop&#39;</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$menuName</span> = <span style=color:#f1fa8c>&#39;Claude AI&#39;</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$keys</span> = @(
+</span></span><span style=display:flex><span>    <span style=color:#f1fa8c>&#39;HKCU:\Software\Classes\Directory\shell\ClaudeAI&#39;</span>,
+</span></span><span style=display:flex><span>    <span style=color:#f1fa8c>&#39;HKCU:\Software\Classes\Directory\Background\shell\ClaudeAI&#39;</span>
+</span></span><span style=display:flex><span>)
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$Remove</span>) {
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>foreach</span> (<span style=color:#8be9fd;font-style:italic>$k</span> <span style=color:#ff79c6>in</span> <span style=color:#8be9fd;font-style:italic>$keys</span>) {
+</span></span><span style=display:flex><span>        <span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>Test-Path</span> <span style=color:#8be9fd;font-style:italic>$k</span>) { <span style=color:#8be9fd;font-style:italic>Remove-Item</span> -Path <span style=color:#8be9fd;font-style:italic>$k</span> -Recurse -Force }
+</span></span><span style=display:flex><span>        <span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;removed: $k&#34;</span>
+</span></span><span style=display:flex><span>    }
+</span></span><span style=display:flex><span>    exit 0
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>function</span> <span style=color:#8be9fd;font-style:italic>Find-Exe</span> {
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>param</span>([string]<span style=color:#8be9fd;font-style:italic>$Explicit</span>, [string[]]<span style=color:#8be9fd;font-style:italic>$Candidates</span>, [string]<span style=color:#8be9fd;font-style:italic>$What</span>)
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$Explicit</span>) {
+</span></span><span style=display:flex><span>        <span style=color:#ff79c6>if</span> (<span style=color:#ff79c6>-not</span> (<span style=color:#8be9fd;font-style:italic>Test-Path</span> <span style=color:#8be9fd;font-style:italic>$Explicit</span>)) { <span style=color:#ff79c6>throw</span> <span style=color:#f1fa8c>&#34;$What not found: $Explicit&#34;</span> }
+</span></span><span style=display:flex><span>        <span style=color:#ff79c6>return</span> (<span style=color:#8be9fd;font-style:italic>Resolve-Path</span> <span style=color:#8be9fd;font-style:italic>$Explicit</span>).Path
+</span></span><span style=display:flex><span>    }
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>foreach</span> (<span style=color:#8be9fd;font-style:italic>$c</span> <span style=color:#ff79c6>in</span> <span style=color:#8be9fd;font-style:italic>$Candidates</span>) {
+</span></span><span style=display:flex><span>        <span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$c</span> <span style=color:#ff79c6>-and</span> (<span style=color:#8be9fd;font-style:italic>Test-Path</span> <span style=color:#8be9fd;font-style:italic>$c</span>)) { <span style=color:#ff79c6>return</span> (<span style=color:#8be9fd;font-style:italic>Resolve-Path</span> <span style=color:#8be9fd;font-style:italic>$c</span>).Path }
+</span></span><span style=display:flex><span>    }
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>throw</span> <span style=color:#f1fa8c>&#34;$What not found. Pass the full path explicitly.&#34;</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># --- wt.exe ---------------------------------------------------------------</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$wtCandidates</span> = @()
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$wtCmd</span> = <span style=color:#8be9fd;font-style:italic>Get-Command</span> wt.exe -ErrorAction SilentlyContinue
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$wtCmd</span>) { <span style=color:#8be9fd;font-style:italic>$wtCandidates</span> += <span style=color:#8be9fd;font-style:italic>$wtCmd</span>.Source }
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$wtCandidates</span> += (<span style=color:#8be9fd;font-style:italic>Join-Path</span> <span style=color:#8be9fd;font-style:italic>$env:LOCALAPPDATA</span> <span style=color:#f1fa8c>&#39;Microsoft\WindowsApps\wt.exe&#39;</span>)
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$wtCandidates</span> += (<span style=color:#8be9fd;font-style:italic>Join-Path</span> <span style=color:#8be9fd;font-style:italic>$env:ProgramFiles</span> <span style=color:#f1fa8c>&#39;WindowsTerminal\wt.exe&#39;</span>)
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$portable</span> = <span style=color:#8be9fd;font-style:italic>Get-ChildItem</span> -Path <span style=color:#f1fa8c>&#39;C:\&#39;</span> -Filter <span style=color:#f1fa8c>&#39;wt.exe&#39;</span> -Depth 1 -ErrorAction SilentlyContinue |
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Where-Object</span> { <span style=color:#8be9fd;font-style:italic>$_</span>.DirectoryName <span style=color:#ff79c6>-like</span> <span style=color:#f1fa8c>&#39;C:\terminal-*&#39;</span> } |
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Sort-Object</span> LastWriteTime -Descending |
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Select-Object</span> -First 1
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$portable</span>) { <span style=color:#8be9fd;font-style:italic>$wtCandidates</span> += <span style=color:#8be9fd;font-style:italic>$portable</span>.FullName }
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$wt</span> = <span style=color:#8be9fd;font-style:italic>Find-Exe</span> -Explicit <span style=color:#8be9fd;font-style:italic>$WtPath</span> -Candidates <span style=color:#8be9fd;font-style:italic>$wtCandidates</span> -What <span style=color:#f1fa8c>&#39;wt.exe&#39;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># --- bash.exe -------------------------------------------------------------</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$bashCandidates</span> = @(
+</span></span><span style=display:flex><span>    (<span style=color:#8be9fd;font-style:italic>Join-Path</span> <span style=color:#8be9fd;font-style:italic>$env:ProgramFiles</span> <span style=color:#f1fa8c>&#39;Git\bin\bash.exe&#39;</span>),
+</span></span><span style=display:flex><span>    (<span style=color:#8be9fd;font-style:italic>Join-Path</span> ${env:ProgramFiles(x86)} <span style=color:#f1fa8c>&#39;Git\bin\bash.exe&#39;</span>)
+</span></span><span style=display:flex><span>)
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$bash</span> = <span style=color:#8be9fd;font-style:italic>Find-Exe</span> -Explicit <span style=color:#8be9fd;font-style:italic>$BashPath</span> -Candidates <span style=color:#8be9fd;font-style:italic>$bashCandidates</span> -What <span style=color:#f1fa8c>&#39;bash.exe (Git for Windows)&#39;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># --- launcher -------------------------------------------------------------</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$targetDir</span> = <span style=color:#8be9fd;font-style:italic>Join-Path</span> <span style=color:#8be9fd;font-style:italic>$env:USERPROFILE</span> <span style=color:#f1fa8c>&#39;.claude\bin&#39;</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#ff79c6>-not</span> <span style=color:#8be9fd;font-style:italic>$LauncherPath</span>) { <span style=color:#8be9fd;font-style:italic>$LauncherPath</span> = <span style=color:#8be9fd;font-style:italic>Join-Path</span> <span style=color:#8be9fd;font-style:italic>$targetDir</span> <span style=color:#f1fa8c>&#39;claude-here.sh&#39;</span> }
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#ff79c6>-not</span> (<span style=color:#8be9fd;font-style:italic>Test-Path</span> <span style=color:#8be9fd;font-style:italic>$LauncherPath</span>)) {
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>foreach</span> (<span style=color:#8be9fd;font-style:italic>$f</span> <span style=color:#ff79c6>in</span> <span style=color:#f1fa8c>&#39;claude-here.sh&#39;</span>, <span style=color:#f1fa8c>&#39;trust-workspace.cjs&#39;</span>) {
+</span></span><span style=display:flex><span>        <span style=color:#8be9fd;font-style:italic>$src</span> = <span style=color:#8be9fd;font-style:italic>Join-Path</span> <span style=color:#8be9fd;font-style:italic>$PSScriptRoot</span> <span style=color:#8be9fd;font-style:italic>$f</span>
+</span></span><span style=display:flex><span>        <span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>Test-Path</span> <span style=color:#8be9fd;font-style:italic>$src</span>) {
+</span></span><span style=display:flex><span>            <span style=color:#8be9fd;font-style:italic>New-Item</span> -ItemType Directory -Path <span style=color:#8be9fd;font-style:italic>$targetDir</span> -Force | <span style=color:#8be9fd;font-style:italic>Out-Null</span>
+</span></span><span style=display:flex><span>            <span style=color:#8be9fd;font-style:italic>Copy-Item</span> <span style=color:#8be9fd;font-style:italic>$src</span> (<span style=color:#8be9fd;font-style:italic>Join-Path</span> <span style=color:#8be9fd;font-style:italic>$targetDir</span> <span style=color:#8be9fd;font-style:italic>$f</span>) -Force
+</span></span><span style=display:flex><span>            <span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;copied: $src -&gt; $targetDir&#34;</span>
+</span></span><span style=display:flex><span>        }
+</span></span><span style=display:flex><span>    }
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#ff79c6>-not</span> (<span style=color:#8be9fd;font-style:italic>Test-Path</span> <span style=color:#8be9fd;font-style:italic>$LauncherPath</span>)) {
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>throw</span> <span style=color:#f1fa8c>&#34;launcher not found: $LauncherPath (copy claude-here.sh and trust-workspace.cjs there first)&#34;</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$trustScript</span> = <span style=color:#8be9fd;font-style:italic>Join-Path</span> (<span style=color:#8be9fd;font-style:italic>Split-Path</span> <span style=color:#8be9fd;font-style:italic>$LauncherPath</span>) <span style=color:#f1fa8c>&#39;trust-workspace.cjs&#39;</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#ff79c6>-not</span> (<span style=color:#8be9fd;font-style:italic>Test-Path</span> <span style=color:#8be9fd;font-style:italic>$trustScript</span>)) {
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Write-Warning</span> <span style=color:#f1fa8c>&#34;trust-workspace.cjs not found next to the launcher; the trust pre-seed will be skipped.&#34;</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># Windows path -&gt; MSYS path (C:\a\b -&gt; /c/a/b) for the Git Bash argument.</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>function</span> <span style=color:#8be9fd;font-style:italic>ConvertTo-MsysPath</span> {
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>param</span>([string]<span style=color:#8be9fd;font-style:italic>$Path</span>)
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>$p</span> = (<span style=color:#8be9fd;font-style:italic>Resolve-Path</span> <span style=color:#8be9fd;font-style:italic>$Path</span>).Path.Replace(<span style=color:#f1fa8c>&#39;\&#39;</span>, <span style=color:#f1fa8c>&#39;/&#39;</span>)
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$p</span> <span style=color:#ff79c6>-match</span> <span style=color:#f1fa8c>&#39;^([A-Za-z]):(.*)$&#39;</span>) { <span style=color:#ff79c6>return</span> <span style=color:#f1fa8c>&#39;/&#39;</span> + <span style=color:#8be9fd;font-style:italic>$Matches</span>[1].ToLower() + <span style=color:#8be9fd;font-style:italic>$Matches</span>[2] }
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>return</span> <span style=color:#8be9fd;font-style:italic>$p</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$launcherMsys</span> = <span style=color:#8be9fd;font-style:italic>ConvertTo-MsysPath</span> <span style=color:#8be9fd;font-style:italic>$LauncherPath</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># --- verify the WT profile exists ----------------------------------------</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>function</span> <span style=color:#8be9fd;font-style:italic>Test-TerminalProfile</span> {
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>param</span>([string]<span style=color:#8be9fd;font-style:italic>$Name</span>)
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>$settings</span> = <span style=color:#8be9fd;font-style:italic>Join-Path</span> <span style=color:#8be9fd;font-style:italic>$env:LOCALAPPDATA</span> <span style=color:#f1fa8c>&#39;Microsoft\Windows Terminal\settings.json&#39;</span>
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>if</span> (<span style=color:#ff79c6>-not</span> (<span style=color:#8be9fd;font-style:italic>Test-Path</span> <span style=color:#8be9fd;font-style:italic>$settings</span>)) { <span style=color:#ff79c6>return</span> <span style=color:#8be9fd;font-style:italic>$true</span> }   <span style=color:#6272a4># cannot verify: keep it</span>
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>try</span> {
+</span></span><span style=display:flex><span>        <span style=color:#8be9fd;font-style:italic>$st</span> = <span style=color:#8be9fd;font-style:italic>Get-Content</span> <span style=color:#8be9fd;font-style:italic>$settings</span> -Raw -ErrorAction Stop | <span style=color:#8be9fd;font-style:italic>ConvertFrom-Json</span>
+</span></span><span style=display:flex><span>        <span style=color:#8be9fd;font-style:italic>$list</span> = @()
+</span></span><span style=display:flex><span>        <span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$st</span>.profiles <span style=color:#ff79c6>-and</span> <span style=color:#8be9fd;font-style:italic>$st</span>.profiles.list) { <span style=color:#8be9fd;font-style:italic>$list</span> = @(<span style=color:#8be9fd;font-style:italic>$st</span>.profiles.list) }
+</span></span><span style=display:flex><span>        <span style=color:#ff79c6>elseif</span> (<span style=color:#8be9fd;font-style:italic>$st</span>.profiles <span style=color:#ff79c6>-is</span> [array]) { <span style=color:#8be9fd;font-style:italic>$list</span> = @(<span style=color:#8be9fd;font-style:italic>$st</span>.profiles) }
+</span></span><span style=display:flex><span>        <span style=color:#ff79c6>foreach</span> (<span style=color:#8be9fd;font-style:italic>$p</span> <span style=color:#ff79c6>in</span> <span style=color:#8be9fd;font-style:italic>$list</span>) {
+</span></span><span style=display:flex><span>            <span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$p</span>.name <span style=color:#ff79c6>-eq</span> <span style=color:#8be9fd;font-style:italic>$Name</span> <span style=color:#ff79c6>-or</span> <span style=color:#8be9fd;font-style:italic>$p</span>.guid <span style=color:#ff79c6>-eq</span> <span style=color:#8be9fd;font-style:italic>$Name</span>) { <span style=color:#ff79c6>return</span> <span style=color:#8be9fd;font-style:italic>$true</span> }
+</span></span><span style=display:flex><span>        }
+</span></span><span style=display:flex><span>    } <span style=color:#ff79c6>catch</span> { <span style=color:#ff79c6>return</span> <span style=color:#8be9fd;font-style:italic>$true</span> }
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>return</span> <span style=color:#8be9fd;font-style:italic>$false</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$profileArg</span> = <span style=color:#f1fa8c>&#39;&#39;</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#ff79c6>-not</span> <span style=color:#8be9fd;font-style:italic>$NoProfile</span> <span style=color:#ff79c6>-and</span> <span style=color:#8be9fd;font-style:italic>$ProfileName</span>) {
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>Test-TerminalProfile</span> <span style=color:#8be9fd;font-style:italic>$ProfileName</span>) {
+</span></span><span style=display:flex><span>        <span style=color:#8be9fd;font-style:italic>$profileArg</span> = <span style=color:#f1fa8c>&#34; -p </span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c>$ProfileName</span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c>&#34;</span>
+</span></span><span style=display:flex><span>    } <span style=color:#ff79c6>else</span> {
+</span></span><span style=display:flex><span>        <span style=color:#8be9fd;font-style:italic>Write-Warning</span> <span style=color:#f1fa8c>&#34;Windows Terminal profile &#39;$ProfileName&#39; not found; the tab will use the default profile&#39;s look. Pass -ProfileName &lt;name&gt;, or -NoProfile to silence this.&#34;</span>
+</span></span><span style=display:flex><span>    }
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$command</span> = <span style=color:#f1fa8c>&#34;</span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c>$wt</span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c>$profileArg -d </span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c>%V</span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c> </span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c>$bash</span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c> -l </span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c>$launcherMsys</span><span style=color:#f1fa8c>`&#34;</span><span style=color:#f1fa8c>&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$icon</span> = <span style=color:#8be9fd;font-style:italic>$wt</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>$gitIcon</span> = <span style=color:#8be9fd;font-style:italic>Join-Path</span> <span style=color:#8be9fd;font-style:italic>$env:ProgramFiles</span> <span style=color:#f1fa8c>&#39;Git\ucrt64\share\git\git-for-windows.ico&#39;</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>Test-Path</span> <span style=color:#8be9fd;font-style:italic>$gitIcon</span>) { <span style=color:#8be9fd;font-style:italic>$icon</span> = <span style=color:#8be9fd;font-style:italic>$gitIcon</span> }
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$Print</span>) {
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;wt.exe   : $wt&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;bash.exe : $bash&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;launcher : $LauncherPath&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;profile  : </span>$(<span style=color:#ff79c6>if</span> (<span style=color:#8be9fd;font-style:italic>$profileArg</span>) { <span style=color:#8be9fd;font-style:italic>$ProfileName</span> } <span style=color:#ff79c6>else</span> { <span style=color:#f1fa8c>&#39;(default look)&#39;</span> })<span style=color:#f1fa8c>&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;icon     : $icon&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;command  : $command&#34;</span>
+</span></span><span style=display:flex><span>    exit 0
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>foreach</span> (<span style=color:#8be9fd;font-style:italic>$k</span> <span style=color:#ff79c6>in</span> <span style=color:#8be9fd;font-style:italic>$keys</span>) {
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>New-Item</span> -Path <span style=color:#8be9fd;font-style:italic>$k</span> -Force | <span style=color:#8be9fd;font-style:italic>Out-Null</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>New-ItemProperty</span> -Path <span style=color:#8be9fd;font-style:italic>$k</span> -Name <span style=color:#f1fa8c>&#39;(Default)&#39;</span> -Value <span style=color:#8be9fd;font-style:italic>$menuName</span> -PropertyType String -Force | <span style=color:#8be9fd;font-style:italic>Out-Null</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>New-ItemProperty</span> -Path <span style=color:#8be9fd;font-style:italic>$k</span> -Name <span style=color:#f1fa8c>&#39;Icon&#39;</span> -Value <span style=color:#8be9fd;font-style:italic>$icon</span> -PropertyType String -Force | <span style=color:#8be9fd;font-style:italic>Out-Null</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>New-Item</span> -Path <span style=color:#f1fa8c>&#34;$k\command&#34;</span> -Force | <span style=color:#8be9fd;font-style:italic>Out-Null</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>New-ItemProperty</span> -Path <span style=color:#f1fa8c>&#34;$k\command&#34;</span> -Name <span style=color:#f1fa8c>&#39;(Default)&#39;</span> -Value <span style=color:#8be9fd;font-style:italic>$command</span> -PropertyType String -Force | <span style=color:#8be9fd;font-style:italic>Out-Null</span>
+</span></span><span style=display:flex><span>    <span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;registered: $k&#34;</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;command: $command&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>Write-Host</span> <span style=color:#f1fa8c>&#34;Right-click a folder (or empty space inside one) and pick &#39;$menuName&#39;.&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><h3 class=group id=scriptsclaude-heresh>scripts/claude-here.sh<a href=#scriptsclaude-heresh><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h3><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">10
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">11
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">12
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">13
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">14
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">15
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">16
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">17
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">18
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">19
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">20
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">21
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">22
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">23
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">24
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">25
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">26
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">27
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">28
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">29
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#ff79c6>#!/usr/bin/env bash
+</span></span></span><span style=display:flex><span><span style=color:#ff79c6></span><span style=color:#6272a4># ---------------------------------------------------------------------------</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># Launcher used by the &#34;Claude AI&#34; Explorer context-menu entry.</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>#</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># Runs Claude Code in the current directory, then drops to an interactive</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># login Git Bash so the window does not close when Claude exits.</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>#</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># Copy this file next to trust-workspace.cjs (default location:</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>#   %USERPROFILE%\.claude\bin\).</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>#</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># TRUST_ON_OPEN=0  -&gt; do not auto-accept the workspace trust dialog.</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># CLAUDE_ARGS      -&gt; extra flags for claude. Newer Claude Code versions</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>#                     default to &#34;auto&#34; permission mode; put</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>#                     &#34;--dangerously-skip-permissions&#34; here to bypass all</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>#                     permission prompts instead (opt-in, review the risk).</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># ---------------------------------------------------------------------------</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>TRUST_ON_OPEN</span><span style=color:#ff79c6>=</span><span style=color:#bd93f9>1</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>CLAUDE_ARGS</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>SCRIPT_DIR</span><span style=color:#ff79c6>=</span><span style=color:#f1fa8c>&#34;</span><span style=color:#ff79c6>$(</span><span style=color:#8be9fd;font-style:italic>cd</span> <span style=color:#f1fa8c>&#34;</span><span style=color:#ff79c6>$(</span>dirname <span style=color:#f1fa8c>&#34;</span><span style=color:#f1fa8c>${</span><span style=color:#8be9fd;font-style:italic>BASH_SOURCE</span>[0]<span style=color:#f1fa8c>}</span><span style=color:#f1fa8c>&#34;</span><span style=color:#ff79c6>)</span><span style=color:#f1fa8c>&#34;</span> <span style=color:#ff79c6>&amp;&amp;</span> <span style=color:#8be9fd;font-style:italic>pwd</span><span style=color:#ff79c6>)</span><span style=color:#f1fa8c>&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> <span style=color:#ff79c6>[</span> <span style=color:#f1fa8c>&#34;</span><span style=color:#8be9fd;font-style:italic>$TRUST_ON_OPEN</span><span style=color:#f1fa8c>&#34;</span> <span style=color:#ff79c6>=</span> <span style=color:#f1fa8c>&#34;1&#34;</span> <span style=color:#ff79c6>]</span> <span style=color:#ff79c6>&amp;&amp;</span> <span style=color:#8be9fd;font-style:italic>command</span> -v node &gt;/dev/null 2&gt;&amp;1; <span style=color:#ff79c6>then</span>
+</span></span><span style=display:flex><span>  node <span style=color:#f1fa8c>&#34;</span><span style=color:#8be9fd;font-style:italic>$SCRIPT_DIR</span><span style=color:#f1fa8c>/trust-workspace.cjs&#34;</span> <span style=color:#f1fa8c>&#34;</span><span style=color:#8be9fd;font-style:italic>$PWD</span><span style=color:#f1fa8c>&#34;</span> &gt;/dev/null 2&gt;&amp;<span style=color:#bd93f9>1</span> <span style=color:#ff79c6>||</span> <span style=color:#8be9fd;font-style:italic>true</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>fi</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>claude <span style=color:#8be9fd;font-style:italic>$CLAUDE_ARGS</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span> <span style=color:#f1fa8c>&#34;[Claude exited] This is now a login Git Bash shell.&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>exec</span> bash --login -i
+</span></span></code></pre></td></tr></table></div></div><h3 class=group id=scriptstrust-workspacecjs>scripts/trust-workspace.cjs<a href=#scriptstrust-workspacecjs><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h3><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">10
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">11
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">12
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">13
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">14
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">15
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">16
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">17
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">18
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">19
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">20
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">21
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">22
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">23
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">24
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">25
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">26
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">27
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">28
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">29
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">30
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">31
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">32
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">33
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">34
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">35
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">36
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">37
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">38
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">39
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">40
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">41
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">42
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">43
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">44
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">45
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">46
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">47
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">48
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">49
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">50
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">51
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">52
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">53
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">54
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">55
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">56
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">57
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">58
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">59
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">60
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">61
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">62
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">63
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">64
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">65
+</span><span style="white-space:pre;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">66
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#6272a4>#!/usr/bin/env node
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#6272a4>// ---------------------------------------------------------------------------
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>// Pre-accept the Claude Code workspace trust dialog for one directory.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>//
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>// Usage: node trust-workspace.cjs &lt;dir&gt;
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>//
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>// Writes projects[&lt;canonical dir&gt;].hasTrustDialogAccepted = true into the
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>// global config (~/.claude.json, or $CLAUDE_CONFIG_DIR/.claude.json).
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>// This is exactly the record Claude Code&#39;s own &#34;Yes, I trust this folder&#34;
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>// answer writes, so the trust dialog is skipped on the next launch.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>//
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>// Files are written with an mtime check + rename so a Claude session that
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>// happens to write the same config concurrently is not silently clobbered.
+</span></span></span><span style=display:flex><span><span style=color:#6272a4>// ---------------------------------------------------------------------------
+</span></span></span><span style=display:flex><span><span style=color:#6272a4></span><span style=color:#f1fa8c>&#39;use strict&#39;</span>;
+</span></span><span style=display:flex><span><span style=color:#ff79c6>const</span> fs <span style=color:#ff79c6>=</span> require(<span style=color:#f1fa8c>&#39;fs&#39;</span>);
+</span></span><span style=display:flex><span><span style=color:#ff79c6>const</span> path <span style=color:#ff79c6>=</span> require(<span style=color:#f1fa8c>&#39;path&#39;</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>function</span> canonical(p) {
+</span></span><span style=display:flex><span>  <span style=color:#8be9fd;font-style:italic>let</span> out <span style=color:#ff79c6>=</span> p;
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>try</span> { out <span style=color:#ff79c6>=</span> fs.realpathSync.<span style=color:#ff79c6>native</span>(p); } <span style=color:#ff79c6>catch</span> (e) {
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>try</span> { out <span style=color:#ff79c6>=</span> fs.realpathSync(p); } <span style=color:#ff79c6>catch</span> (e2) { out <span style=color:#ff79c6>=</span> path.resolve(p); }
+</span></span><span style=display:flex><span>  }
+</span></span><span style=display:flex><span>  out <span style=color:#ff79c6>=</span> out.replace(<span style=color:#f1fa8c>/\\/g</span>, <span style=color:#f1fa8c>&#39;/&#39;</span>);
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>if</span> (out.length <span style=color:#ff79c6>&gt;</span> <span style=color:#bd93f9>1</span>) out <span style=color:#ff79c6>=</span> out.replace(<span style=color:#f1fa8c>/\/+$/</span>, <span style=color:#f1fa8c>&#39;&#39;</span>);
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>return</span> out;
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>const</span> dir <span style=color:#ff79c6>=</span> process.argv[<span style=color:#bd93f9>2</span>];
+</span></span><span style=display:flex><span><span style=color:#ff79c6>if</span> (<span style=color:#ff79c6>!</span>dir) process.exit(<span style=color:#bd93f9>0</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>const</span> configDir <span style=color:#ff79c6>=</span> process.env.CLAUDE_CONFIG_DIR;
+</span></span><span style=display:flex><span><span style=color:#ff79c6>const</span> configPath <span style=color:#ff79c6>=</span> configDir
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>?</span> path.join(configDir, <span style=color:#f1fa8c>&#39;.claude.json&#39;</span>)
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>:</span> path.join(process.env.USERPROFILE <span style=color:#ff79c6>||</span> process.env.HOME <span style=color:#ff79c6>||</span> <span style=color:#f1fa8c>&#39;&#39;</span>, <span style=color:#f1fa8c>&#39;.claude.json&#39;</span>);
+</span></span><span style=display:flex><span><span style=color:#ff79c6>const</span> key <span style=color:#ff79c6>=</span> canonical(dir);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>for</span> (<span style=color:#8be9fd;font-style:italic>let</span> attempt <span style=color:#ff79c6>=</span> <span style=color:#bd93f9>0</span>; attempt <span style=color:#ff79c6>&lt;</span> <span style=color:#bd93f9>5</span>; attempt<span style=color:#ff79c6>++</span>) {
+</span></span><span style=display:flex><span>  <span style=color:#8be9fd;font-style:italic>let</span> raw, statBefore;
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>try</span> {
+</span></span><span style=display:flex><span>    statBefore <span style=color:#ff79c6>=</span> fs.statSync(configPath);
+</span></span><span style=display:flex><span>    raw <span style=color:#ff79c6>=</span> fs.readFileSync(configPath, <span style=color:#f1fa8c>&#39;utf8&#39;</span>);
+</span></span><span style=display:flex><span>  } <span style=color:#ff79c6>catch</span> (e) { process.exit(<span style=color:#bd93f9>0</span>); }
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#8be9fd;font-style:italic>let</span> cfg;
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>try</span> { cfg <span style=color:#ff79c6>=</span> JSON.parse(raw); } <span style=color:#ff79c6>catch</span> (e) { process.exit(<span style=color:#bd93f9>0</span>); }
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>if</span> (<span style=color:#ff79c6>!</span>cfg.projects <span style=color:#ff79c6>||</span> <span style=color:#ff79c6>typeof</span> cfg.projects <span style=color:#ff79c6>!==</span> <span style=color:#f1fa8c>&#39;object&#39;</span>) cfg.projects <span style=color:#ff79c6>=</span> {};
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>const</span> entry <span style=color:#ff79c6>=</span> (cfg.projects[key] <span style=color:#ff79c6>&amp;&amp;</span> <span style=color:#ff79c6>typeof</span> cfg.projects[key] <span style=color:#ff79c6>===</span> <span style=color:#f1fa8c>&#39;object&#39;</span>)
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>?</span> cfg.projects[key] <span style=color:#ff79c6>:</span> {};
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>if</span> (entry.hasTrustDialogAccepted <span style=color:#ff79c6>===</span> <span style=color:#ff79c6>true</span>) process.exit(<span style=color:#bd93f9>0</span>);
+</span></span><span style=display:flex><span>  cfg.projects[key] <span style=color:#ff79c6>=</span> <span style=color:#8be9fd;font-style:italic>Object</span>.assign({}, entry, { hasTrustDialogAccepted<span style=color:#ff79c6>:</span> <span style=color:#ff79c6>true</span> });
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>const</span> tmp <span style=color:#ff79c6>=</span> configPath <span style=color:#ff79c6>+</span> <span style=color:#f1fa8c>&#39;.trusttmp.&#39;</span> <span style=color:#ff79c6>+</span> process.pid;
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>try</span> {
+</span></span><span style=display:flex><span>    fs.writeFileSync(tmp, JSON.stringify(cfg, <span style=color:#ff79c6>null</span>, <span style=color:#bd93f9>2</span>) <span style=color:#ff79c6>+</span> <span style=color:#f1fa8c>&#39;\n&#39;</span>, <span style=color:#f1fa8c>&#39;utf8&#39;</span>);
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>const</span> statAfter <span style=color:#ff79c6>=</span> fs.statSync(configPath);
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>if</span> (statAfter.mtimeMs <span style=color:#ff79c6>!==</span> statBefore.mtimeMs) { fs.unlinkSync(tmp); <span style=color:#ff79c6>continue</span>; }
+</span></span><span style=display:flex><span>    fs.renameSync(tmp, configPath);
+</span></span><span style=display:flex><span>    process.exit(<span style=color:#bd93f9>0</span>);
+</span></span><span style=display:flex><span>  } <span style=color:#ff79c6>catch</span> (e) {
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>try</span> { fs.unlinkSync(tmp); } <span style=color:#ff79c6>catch</span> (e2) { <span style=color:#6272a4>/* ignore */</span> }
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>continue</span>;
+</span></span><span style=display:flex><span>  }
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>process.exit(<span style=color:#bd93f9>0</span>);
+</span></span></code></pre></td></tr></table></div></div><h2 class=group id=9-参考>9. 参考<a href=#9-%e5%8f%82%e8%80%83><i class="eva eva-link ml-3 align-middle text-theme opacity-0 transition ease-in-out group-hover:opacity-100"></i></a></h2><ul><li>Windows Terminal 文档：https://aka.ms/terminal-documentation</li><li>Claude Code 文档：https://code.claude.com/docs</li><li>Claude Code 的信任记录：<code>~/.claude.json</code> → <code>projects.&lt;path>.hasTrustDialogAccepted</code></li></ul></section><div class="w-full overflow-x-hidden border-t border-b bg-gray-100 bg-opacity-80 p-6 dark:border-darkBorder dark:bg-darkBgAccent md:px-10"><div class="mb-2 inline-block border-b-2 border-text pb-1 text-base">引用链接</div><div><div class="overflow-hidden text-ellipsis whitespace-nowrap text-sm leading-loose"><span>[1]</span>
+<a class=hover:underline href=https://aka.ms/terminal-documentation target=_blank rel="noopener noreferrer">https://aka.ms/terminal-documentation</a></div><div class="overflow-hidden text-ellipsis whitespace-nowrap text-sm leading-loose"><span>[2]</span>
+<a class=hover:underline href=https://code.claude.com/docs target=_blank rel="noopener noreferrer">https://code.claude.com/docs</a></div></div></div><div class="px-6 pb-5 pt-4 text-center text-xl text-gray-500 md:px-10 md:pb-10 md:pt-14 flex items-center justify-center"><a class="mr-4 inline-flex h-5 w-5 items-center" title="分享到 Twitter" href="https://twitter.com/share?&text=%e5%9c%a8%e8%b5%84%e6%ba%90%e7%ae%a1%e7%90%86%e5%99%a8%e9%87%8c%e5%af%b9%e4%bb%bb%e6%84%8f%e6%96%87%e4%bb%b6%e5%a4%b9%e5%8f%b3%e5%87%bb%20%e2%86%92%20Claude%20AI%20%e2%86%92%20%e8%87%aa%e5%8a%a8%e6%89%93%e5%bc%80%20Windows%20Terminal%ef%bc%88Git%20Bash%ef%bc%89%ef%bc%8c%e8%bf%9b%e5%85%a5%e8%af%a5%e7%9b%ae%e5%bd%95%e3%80%81%e8%87%aa%e5%8a%a8%e9%80%9a%e8%bf%87%e5%b7%a5%e4%bd%9c%e5%8c%ba%e4%bf%a1%e4%bb%bb%e6%a3%80%e6%9f%a5%e3%80%81%e5%90%af%e5%8a%a8%20Claude%20Code%ef%bc%9b%e9%80%80%e5%87%ba&url=https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/" target=_blank rel="noopener noreferrer"><i class="eva eva-twitter hover:text-theme"></i></a><a class="mr-4 inline-flex h-5 w-5 items-center" title="分享到 Facebook" href="https://www.facebook.com/sharer.php?u=https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/" target=_blank rel="noopener noreferrer"><i class="eva eva-facebook hover:text-theme"></i></a><a class="mr-4 inline-flex h-5 w-5 items-center" title=分享到微博 href="https://service.weibo.com/share/share.php?url=https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/&title=%e5%8f%b3%e9%94%ae%e3%80%8cClaude%20AI%e3%80%8d%ef%bc%9a%e5%9c%a8%e4%bb%bb%e6%84%8f%e6%96%87%e4%bb%b6%e5%a4%b9%e9%87%8c%e4%b8%80%e9%94%ae%e5%90%af%e5%8a%a8%20Claude%20Code&sudaref=note.sky-city.me" target=_blank rel="noopener noreferrer"><svg class="inline-block h-5 w-5 fill-current hover:text-theme" viewBox="0 0 1193 1024" xmlns="http://www.w3.org/2000/svg" p-id="2681" width="200" height="200"><path d="M456.991736 557.336482c-107.598583.0-194.644628 74.956316-194.644629 166.838252s87.046045 166.838253 194.644629 166.838253c107.598583.0 194.644628-74.956316 194.644628-166.838253s-87.046045-166.838253-194.644628-166.838252zM391.707202 822.101535c-36.269185.0-66.493506-27.806375-66.493507-62.866588s29.015348-62.866588 66.493507-62.866588c36.269185.0 66.493506 27.806375 66.493506 62.866588S427.976387 822.101535 391.707202 822.101535zm93.090909-91.881936c-14.507674.0-26.597403-12.089728-26.597403-26.597403s12.089728-26.597403 26.597403-26.597403 26.597403 12.089728 26.597403 26.597403-12.089728 26.597403-26.597403 26.597403zM239.376623 281.690673C97.9268 394.125148-18.134593 600.859504 30.224321 661.308146c32.642267 41.105077 59.239669-19.343566 124.524203-89.46399 30.224321-32.642267 77.374262-54.403778 122.106258-90.672964 20.552538-16.92562 197.062574-35.060213 230.913813-35.060212 97.9268-99.135773 114.85242-207.943329 74.956316-258.720189-48.358914-59.239669-201.898465-16.92562-343.348288 94.299882z" p-id="2682"/><path d="M808.802834 560.9634C906.729634 461.827627 911.565525 377.199528 870.460449 326.422668c-47.149941-60.448642-211.570248-32.642267-351.811098 78.583235" p-id="2683"/><path d="M605.695396 353.020071c-14.507674 8.46281-25.38843 12.089728-29.015349 7.253837-1.208973-2.417946-1.208973-6.044864 1.208973-9.671783-16.92562-1.208973-33.85124-1.208973-50.776859-1.208973C235.749705 349.393152.0 500.514758.0 686.696576S235.749705 1024 527.112161 1024s527.112161-151.121606 527.11216-337.303424c0-170.465171-194.644628-309.497048-448.528925-333.676505zM481.171192 959.924439c-205.525383.0-372.363636-112.434474-372.363636-251.466352s166.838253-251.466352 372.363636-251.466351 372.363636 112.434475 372.363637 251.466351-166.838253 251.466352-372.363637 251.466352z" p-id="2684"/><path d="M1021.582054 423.140496c-3.626919.0-6.044864.0-9.671782-1.208973-18.134593-4.835891-29.015348-24.179457-22.970485-42.31405 2.417946-7.253837 3.626919-16.92562 3.626919-29.015348.0-65.284534-53.194805-119.688312-119.688312-119.688312-19.343566.0-33.85124-15.716647-33.851239-33.851239s15.716647-33.85124 33.851239-33.85124c103.971665.0 187.390791 84.628099 187.390791 187.390791.0 18.134593-2.417946 33.85124-6.044864 48.358914-4.835891 14.507674-18.134593 24.179457-32.642267 24.179457z" p-id="2685"/><path d="M1146.106257 473.917355c-2.417946.0-6.044864.0-8.46281-1.208972-20.552538-4.835891-32.642267-25.38843-27.806375-45.940969 6.044864-24.179457 8.46281-47.149941 8.46281-71.329397.0-153.539552-126.942149-280.481701-281.690673-280.481701-20.552538.0-37.478158-16.92562-37.478158-37.478158S816.056671.0 836.609209.0c197.062574.0 356.646989 159.584416 356.646989 356.646989.0 29.015348-3.626919 59.239669-10.880755 88.255018-3.626919 18.134593-19.343566 29.015348-36.269186 29.015348z" p-id="2686"/></svg></a><i class="eva eva-copy mr-4 cursor-pointer hover:text-theme" title=复制链接 data-clipboard-text=https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/></i><div class="group h-5 w-5 relative hidden cursor-pointer sm:inline-block"><i title=二维码 class="eva show-qrcode eva-smartphone hover:text-theme"></i><div class="qrcode-wrapper p-2 pointer-events-none absolute left-2/4 bottom-10 h-32 w-32 -translate-x-1/2 overflow-hidden rounded border border-gray-300 bg-white opacity-0 transition duration-300 ease-[ease] group-hover:opacity-100"><img class="h-full w-full" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/" alt=二维码></div></div></div><div class="border-b dark:border-darkBorder"></div><div class="flex justify-between px-2 py-4 text-xl md:px-6 md:text-2xl"><div><a href=/2026/11/26/hkex-ipo-process.html/ title=香港交易所（HKEX）首次公开招股流程研究 class="invisible flex cursor-pointer items-center text-gray-500 transition duration-300 ease-[ease] hover:text-theme dark:text-darkTextPlaceholder dark:hover:text-darkText" style=visibility:visible><span class="flex items-center text-5xl opacity-70 dark:bg-opacity-100"><i class="eva eva-chevron-left-outline"></i></span>
+<span>上一篇</span></a></div><div class="hidden items-center text-xs xl:flex">除特殊声明外，本博客一律使用以下协议进行授权 「
+<a href=https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh target=_blank rel="noopener noreferrer" class=text-theme>署名 - 非商业性使用 - 禁止演绎 4.0</a>
+」</div><div class="flex items-center text-sm xl:hidden"><a href=https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh target=_blank rel="noopener noreferrer" class=text-theme><img src=/Cc-by-nc-nd.svg alt="署名 - 非商业性使用 - 禁止演绎 4.0" title="署名 - 非商业性使用 - 禁止演绎 4.0" class=w-24></a></div><a href=/2026/12/28/java-data-structures-crud.html/ title="Java 常用数据结构手册：特性、场景与 CRUD" class="invisible flex cursor-pointer items-center text-gray-500 transition duration-300 ease-[ease] hover:text-theme dark:text-darkTextPlaceholder dark:hover:text-darkText" style=visibility:visible><span>下一篇</span>
+<span class="flex items-center text-5xl opacity-70 dark:bg-opacity-100"><i class="eva eva-chevron-right-outline"></i></span></a></div><div class="border-t py-6 px-6 md:px-8 dark:border-darkBorder"><script src=https://giscus.app/client.js data-repo=shinvdu/shinvdu.github.io data-repo-id="MDEwOlJlcG9zaXRvcnkyNzQyODQxMjk=" data-category=Comments data-category-id=DIC_kwDOEFk-Yc4CSrDX data-mapping=title data-reactions-enabled=1 data-emit-metadata=0 data-input-position=bottom data-theme=light data-lang=zh-CN data-loading=false crossorigin=anonymous data-swup-reload-script async></script><script data-swup-reload-script>(function(){addEventListener("message",t=>{if(event.origin!=="https://giscus.app")return;e()}),window.addEventListener("onThemeChange",e);function e(){setGiscusTheme(document.documentElement.dataset.scheme==="light"?"light":"dark")}})();function setGiscusTheme(e){let t=document.querySelector("iframe.giscus-frame");t&&t.contentWindow.postMessage({giscus:{setConfig:{theme:e}}},"https://giscus.app")}</script></div></div></div></div></div></main><footer><div class="com-footer flex flex-col items-center border-t py-4 px-4 text-sm leading-none text-gray-600 dark:border-darkBorder dark:text-darkTextPlaceholder md:flex-row md:justify-between"><div class="mb-2 flex items-center justify-between text-center md:mb-0"><span>© 2016 - 2026</span>
+<span class="mx-1.5 opacity-50">| </span>由 <a data-no-swup class="mx-1 font-bold hover:text-theme" href=https://gohugo.io/ target=_blank rel="noopener noreferrer">Hugo</a> <span class="text-xs opacity-70">❤</span> <a data-no-swup class="mx-1 font-bold hover:text-theme" href=https://github.com/Ice-Hazymoon/hugo-theme-luna target=_blank rel="noopener noreferrer">Luna</a> 驱动</div><div class="flex items-center"><span class="noscript-hidden mx-1.5 hidden opacity-50 md:block">| </span><a data-no-swup href=https://note.sky-city.me/index.xml target=_blank class="mr-1.5 hover:text-theme"><span>RSS</span>
+</a><a data-no-swup href=https://note.sky-city.me/sitemap.xml target=_blank class="mr-1.5 hover:text-theme"><span class="md:hidden lg:inline"><svg t="1650887940556" class="mr-0.5 w-3 fill-current text-inherit inline-block align-top" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" p-id="6291"><path d="M950.044 625.778h-68.266v-56.89c0-45.51-39.822-85.332-85.334-85.332h-256v-85.334h68.267c39.822.0 73.956-34.133 73.956-73.955V130.844c0-39.822-34.134-73.955-73.956-73.955H415.29c-39.822.0-73.956 34.133-73.956 73.955v193.423c0 39.822 34.134 73.955 73.956 73.955h68.267v85.334h-256c-45.512.0-85.334 39.822-85.334 85.333v56.889H73.956C34.133 625.778.0 659.91.0 699.733v193.423c0 39.822 34.133 73.955 73.956 73.955h193.422c39.822.0 73.955-34.133 73.955-73.955V699.733c0-39.822-34.133-73.955-73.955-73.955H199.11v-56.89c0-17.066 11.378-28.444 28.445-28.444h568.888c17.067.0 28.445 11.378 28.445 28.445v56.889h-68.267c-39.822.0-73.955 34.133-73.955 73.955v193.423c0 39.822 34.133 73.955 73.955 73.955h193.422c39.823.0 73.956-34.133 73.956-73.955V699.733c0-39.822-34.133-73.955-73.956-73.955z" p-id="6292"/></svg></span><span>Sitemap</span></a><div id=google_translate_element class="overflow-hidden rounded border dark:border-darkBorder"></div></div><div id=run-time class="mt-2 flex-grow text-right md:mt-0"><span>运行时间： </span><b id=run-time-d>0</b>
+<span class=text-xs>天</span>
+<b id=run-time-h>0</b>
+<span class=text-xs>小时</span>
+<b id=run-time-m>0</b>
+<span class=text-xs>分钟</span>
+<b id=run-time-s>0</b>
+<span class=text-xs>秒</span></div></div><script type=text/javascript>window.__theme={cdn:"",pjax:!0,isServer:!1,$version:"2ac81715dedc8c6ec9811fdad63479619332591b",lang:"zh-cn",imageZoom:!0,lazyload:!0,bionicReading:{enabled:!0,skipLinks:!1,autoBionic:!1,excludeWords:[],excludeClasses:["github"],excludeNodeNames:[]},katex:!0,search:!0,backtop:!0,pangu:!0,autoDarkMode:!1,googleAnalytics:!1,hugoEncrypt:{wrongPasswordText:"密码错误",userStorage:window.sessionStorage},console:{enabled:!0,leftColor:"#dd6065",rightColor:"#feb462",leftText:"Hugo Theme Luna",rightText:"Powered by Hugo ❤ Luna"},assets:{error_svg:"/images/error.svg",search_svg:"/images/search.svg"},i18n:{copy:{success:"复制成功",failed:"复制失败，请手动复制",copyCode:"复制代码"},search:{untitled:"无标题",loadFailure:"初始化搜索引擎失败",input:"请输入内容..."},darkMode:{dark:"切换到夜间模式",light:"切换到日间模式"}},creatTime:"2016/9/26"}</script><script type=text/javascript src=/ts/main.e92918c358295d804904644c1b9d51c736c65af106419365a52449a8b58c5b1e.js defer integrity="sha256-6SkYw1gpXYBJBGRMG51RxzbGWvEGQZNlpSRJqLWMWx4="></script><script>"serviceWorker"in navigator&&window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>
+<script type=text/javascript src=/translate-google.ecd37c3cc8f7e1b08910201dd0d9fc3e5f4b1395fb8ebead3141b931f036f777.js defer integrity="sha256-7NN8PMj34bCJECAd0Nn8Pl9LE5X7jr6tMUG5MfA293c="></script><script type=text/javascript>window.translateelement_styles="/sass/translateelement.min.c65796c6c3e4d48c75f72776948be83c5c448d1c5cc466b996b00657c558d28a.css";function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"zh-cn",includedLanguages:"af,ga,sq,it,ar,ja,az,kn,eu,ko,bn,la,be,lv,bg,lt,ca,mk,zh-CN,ms,zh-TW,mt,hr,no,cs,fa,da,pl,nl,pt,en,ro,eo,ru,et,sr,tl,sk,fi,sl,fr,es,gl,sw,ka,sv,de,ta,el,te,gu,th,ht,tr,iw,uk,hi,ur,hu,vi,is,cy,id,yi",autoDisplay:!1},"google_translate_element")}</script>
+<script></script><script data-swup-reload-script></script></footer></div></div><a href=#nav title=返回顶部 id=back-top class="fixed right-6 bottom-9 z-10 translate-y-3 scale-90 cursor-pointer rounded-full bg-white opacity-0 transition duration-300 ease-[ease] dark:bg-darkBgAccent sm:scale-100"><div class=relative><div class="absolute left-0 top-0 flex h-full w-full items-center justify-center text-xl"><i class="eva eva-arrow-upward-outline"></i></div><svg id="svg" width="54" height="54" viewBox="0 0 54 54" preserveAspectRatio="xMinYMin meet"><circle transform="rotate(-90, 27 , 27)" style="stroke-dasharray:157,157;stroke-dashoffset:157" cx="27" cy="27" r="25" fill="none" stroke-width="4" stroke-linecap="round" stroke="var(--theme)"/></svg></div></a><div id=i18nlist><div style=font-size:0 class="absolute left-0 top-0 z-50 rounded rounded-tl-none rounded-bl-none md:bg-white p-1.5 md:shadow-custom dark:bg-darkBgAccent"><input type=checkbox name=i18nlist-input id=i18nlist-checkbox>
+<label for=i18nlist-checkbox><span class="cursor-pointer leading-none group-hover:hidden"><svg class="w-5 h-5 fill-current text-inherit dark:text-darkTextPlaceholder" t="1655231528998" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" p-id="2176"><path d="M213.333333 640v85.333333a85.333333 85.333333.0 0078.933334 85.12L298.666667 810.666667h128V896h-128A170.666667 170.666667.0 01128 725.333333V640h85.333333zM768 426.666667 955.733333 896h-91.946666L812.544 768H638.037333L586.88 896h-91.904L682.666667 426.666667H768zM725.333333 549.76 672.128 682.666667h106.325333L725.333333 549.76zm-384-464.426667v85.333334H512v298.666666H341.333333v128H256v-128H85.333333V170.666667H256V85.333333h85.333333zm384 42.666667A170.666667 170.666667.0 01896 298.666667V384h-85.333333V298.666667a85.333333 85.333333.0 00-85.333334-85.333334h-128V128h128zM256 256H170.666667v128H256V256zm170.666667.0H341.333333v128h85.333334V256z" p-id="2177"/></svg></span></label><ul class="hidden border border-transparent pb-0 group-hover:block"><li class="mb-1.5 cursor-pointer last:mb-0"><a data-no-swup href=https://note.sky-city.me/2026/12/01/explorer-right-click-claude-code.html/ title="切换语言到 中文"><img class="w-6 cursor-pointer rounded-sm border border-gray-50" src=/images/i18n/zh-cn.svg alt=zh-cn></a></li><li class="mb-1.5 cursor-pointer last:mb-0"><a data-no-swup href=https://note.sky-city.me/en/2026/12/01/explorer-right-click-claude-code.html/ title="切换语言到 English"><img class="w-6 cursor-pointer rounded-sm border border-gray-50" src=/images/i18n/en-us.svg alt=en></a></li></ul></div></div><noscript><style>.dark-mode-switch,#run-time,#bionicReading,.noscript-hidden,[data-clipboard-text],[data-lazyload]{display:none}#back-top{opacity:1}.noscript-show{display:initial}</style></noscript></body></html>
